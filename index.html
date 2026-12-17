@@ -15,7 +15,7 @@
 <p class="lead">文献を読み、考え、記録する。<br>研究のあらゆる過程を、一つの場所に。</p>
 <p class="compat">macOS 14以降 · Apple Silicon対応</p>
 </section>
-<section class="hero-preview shell" aria-label="論友のプロジェクト画面"><figure class="screen-frame hero-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.png" width="2048" height="1153"><img src="assets/projects-light.png" alt="論友のプロジェクト画面。左側にプロジェクトとタグ、中央にメモ一覧、右側にタスクと進捗を表示。" width="2048" height="1328" loading="eager" decoding="async" fetchpriority="high"></picture></figure></section>
+<section class="hero-preview shell" aria-label="論友のプロジェクト画面"><figure class="screen-frame hero-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.png" width="2048" height="1153"><img src="assets/projects-light.png" alt="論友のプロジェクト画面。左側にプロジェクトとタグ、中央にメモ一覧、右側にタスクと進捗を表示。" width="2048" height="1322" loading="eager" decoding="async" fetchpriority="high"></picture></figure></section>
 <section class="features" aria-labelledby="features-title"><div class="shell">
 <div class="section-intro"><h2 id="features-title"><span class="phrase">研究に、</span><wbr><span class="phrase">もっと集中できる</span><wbr><span class="phrase">場所を。</span></h2><p>プロジェクトから日々のタスクまで。研究に必要な情報を、ひとつのワークスペースで管理できます。</p></div>
 <div class="feature-grid">
@@ -25,14 +25,27 @@
 </div></div></section>
 <section class="showcase shell" aria-labelledby="notes-preview-title">
 <div class="showcase-copy"><h2 id="notes-preview-title">読んだ文献を、<wbr>次の研究につなげる。</h2><p>メモに文献ファイルやリンクを関連付け、必要なときに直接参照。<br class="wide-break">メモリンクで関連する記録にも移動できます。</p></div>
-<figure class="screen-frame detail-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark.png" width="2048" height="1346"><img src="assets/notes-light.png" alt="メモ編集画面。参照ファイルとリンクのボタン、文字装飾のツールバー、青色のメモリンクを表示。" width="2048" height="1329" loading="lazy" decoding="async"></picture></figure>
+<div class="note-demo" id="note-demo" data-step="0">
+<div class="demo-stage">
+<div class="demo-steps" role="group" aria-label="メモリンクの操作デモ" hidden><button type="button" data-demo-step="0" aria-pressed="true">1. メモを表示</button><button type="button" data-demo-step="1" aria-pressed="false">2. リンクを選択</button><button type="button" data-demo-step="2" aria-pressed="false">3. 別のメモへ</button></div>
+<figure class="screen-frame detail-shot demo-window"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark.png" width="2048" height="1346"><img src="assets/notes-light.png" alt="メモ編集画面。参照ファイルとリンクのボタン、文字装飾のツールバー、青色のメモリンクを表示。" width="2048" height="1329" loading="lazy" decoding="async"></picture>
+<div class="demo-mobile" aria-hidden="true"><div class="demo-mobile-bar"><span class="demo-lights"><i></i><i></i><i></i></span><span>論友の使い方</span></div><div class="demo-mobile-title">はじめに</div><div class="demo-mobile-content"><p>論友では、文献を読んだ記録、次にやるタスク、論文の進捗をプロジェクトごとにまとめられます。</p><h3>文献を読んだら</h3><span class="demo-mobile-link">文献メモを作る</span><p>研究の目的・方法・結果と、自分の論文にどう使うか等を記録します。</p><h3>研究を進めるときは</h3><p class="demo-blue">タスクと進捗を管理する</p></div></div>
+<button class="demo-hotspot" type="button" aria-label="文献メモを作る、リンク先のメモを開く" hidden></button>
+<span class="demo-cursor" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M3 2 3 24 9 18 14 28 18 26 13 16 22 16Z" fill="#fff" stroke="#171719" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+<div class="demo-next" hidden aria-label="リンク先のメモの再現">
+<div class="demo-next-title">文献メモを作る</div>
+<div class="demo-next-body"><p>文献を読んだら、著者が明らかにしたことと、自分の研究にどう生かすかを分けて記録します。</p><h3>文献Aのメモ</h3><p>研究記録と作業の振り返りに関する架空の文献です。</p><p><strong>目的　</strong>作業の記録を残す頻度と、振り返りのしやすさとの関係を調べる。<br><strong>方法　</strong>作業ごとにメモを取る場合と、週の終わりにまとめて書く場合を比較した。<br><strong>主な結果　</strong>作業ごとにメモを取った場合は、次に確認する点を具体的に挙げやすかった。</p><h3>次に確認すること</h3><p>文献Aで使われた分析方法を確認する。</p></div></div>
+</figure>
+<div class="demo-caption" hidden><p class="demo-status">下へスクロールするか、青いリンクをクリックしてください。</p><p class="demo-disclosure">操作デモ（サンプルメモを使用した画面の再現）</p></div>
+</div></div>
 </section>
 <section class="activity-showcase" aria-labelledby="activity-preview-title"><div class="shell showcase">
 <div class="showcase-copy"><h2 id="activity-preview-title">研究の歩みを、<wbr>振り返る。</h2><p>利用時間や達成したタスク、プロジェクトの進捗を確認できます。</p></div>
-<figure class="screen-frame detail-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.png" width="2048" height="1325"><img src="assets/activity-light.png" alt="データ画面。プロジェクト数、達成タスク数、利用時間のグラフ、プロジェクトごとの進捗を表示。" width="2048" height="1322" loading="lazy" decoding="async"></picture></figure>
+<figure class="screen-frame detail-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.png" width="2048" height="1325"><img src="assets/activity-light.png" alt="データ画面。プロジェクト数、達成タスク数、利用時間のグラフ、プロジェクトごとの進捗を表示。" width="2048" height="1328" loading="lazy" decoding="async"></picture></figure>
 </div></section>
 <section class="shell local" aria-labelledby="local-title"><div><h2 id="local-title">研究の記録は、<br>あなたのMacに。</h2></div><div><p>プロジェクトやメモはすべてMacに保存されます。</p><a class="text-link" href="privacy.html">データの取り扱いについて <span aria-hidden="true">›</span></a></div></section>
 <section class="help"><div class="shell"><h2>論友について</h2><p>使い方や不具合に関するご案内はこちらから。</p><a class="text-link" href="support.html">サポート <span aria-hidden="true">›</span></a></div></section>
 </main>
 <footer><div class="shell footer-inner"><span>論友 / Rontomo</span><div><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></div></div></footer>
+<script src="note-demo.js" defer></script>
 </body></html>
