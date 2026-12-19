@@ -29,7 +29,7 @@
     const outlineBody = outline ? demo.querySelector('.outline-body') : null;
     const outlineContent = outline ? demo.querySelector('.outline-content') : null;
     const outlineLinks = outline ? [...demo.querySelectorAll('.outline-link')] : [];
-    const defaultLink = outlineLinks.find(link => link.dataset.jump === 'research');
+    const defaultLink = outlineLinks.find(link => link.dataset.jump === 'discussion');
     let activeLink = defaultLink;
     function updateThumb() {
       if (!outline) return;
@@ -151,7 +151,7 @@
     // Keep the body content fixed to its own coordinate system for mobile hotspots.
     if (content) content.style.position = 'relative';
     if (outline) {
-      // Actual TOC entries are also clickable; the auto demo selects the fifth.
+      // Actual TOC entries are also clickable; the auto demo selects the final heading.
       hotspot.setAttribute('aria-hidden','true');
       hotspot.tabIndex = -1;
       outlineLinks.forEach(link => link.addEventListener('click', () => {
