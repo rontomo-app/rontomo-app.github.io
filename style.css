@@ -186,3 +186,46 @@
  .outline-toc{margin:0 0 12px}
  .outline-link{line-height:1.44}
 }
+
+
+/* v11: replace the sample-only labels as HTML; the real capture and its toolbar
+   remain unmodified. The light capture already has both sidebars collapsed. */
+#outline-demo .outline-header-title{
+ position:absolute;z-index:2;top:var(--title-top);height:var(--title-height);
+ left:calc(var(--title-left) + (100% - var(--title-left) - var(--title-right)) * .20);
+ right:calc(var(--title-right) + (100% - var(--title-left) - var(--title-right)) * .20);
+ display:flex;justify-content:center;align-items:center;
+ background:var(--demo-title);color:var(--demo-ink);font-size:1.5cqw;font-weight:700;line-height:1;
+}
+#outline-demo .outline-project-path{
+ position:absolute;z-index:2;left:2.57%;top:6.83%;width:12%;height:2.18%;
+ background:var(--demo-paper);color:var(--demo-ink);font-size:.86cqw;font-weight:550;
+ display:flex;align-items:center;text-align:left;white-space:nowrap;
+}
+#outline-demo .outline-project-label,#outline-demo .outline-preview-list{display:none}
+@media(prefers-color-scheme:dark){
+ #outline-demo .outline-project-path{left:31.36%;top:6.8%;width:14%;height:2.24%;font-size:.88cqw}
+ #outline-demo .outline-project-label{
+  display:flex;position:absolute;z-index:2;left:2.39%;top:17.34%;width:10.3%;height:2.19%;
+  align-items:center;background:#484848;color:#eee;font-size:.73cqw;font-weight:600;text-align:left;white-space:nowrap;
+ }
+ #outline-demo .outline-preview-list{
+  display:block;position:absolute;z-index:2;top:0;bottom:0;left:14.55%;width:10.65%;
+  text-align:left;pointer-events:none;
+ }
+ #outline-demo .outline-preview-row{
+  position:absolute;left:0;right:0;top:15.42%;height:5.65%;overflow:hidden;
+  padding:.08cqw .14cqw;background:#30302e;display:flex;flex-direction:column;gap:.24cqw;
+ }
+ #outline-demo .outline-preview-row:first-child{background:#484848}
+ #outline-demo .outline-preview-row:nth-child(2){top:24.06%}
+ #outline-demo .outline-preview-row:nth-child(3){top:32.72%}
+ #outline-demo .outline-preview-row:nth-child(4){top:41.41%}
+ #outline-demo .outline-preview-row:nth-child(5){top:50.08%}
+ #outline-demo .outline-preview-row strong{font-size:.87cqw;line-height:1.27;font-weight:650;color:#e5e5e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #outline-demo .outline-preview-row span{font-size:.78cqw;line-height:1.29;color:#b4b4b4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+}
+@media(max-width:620px){
+ #outline-demo.is-ready .outline-header-title,#outline-demo.is-ready .outline-project-path,
+ #outline-demo.is-ready .outline-project-label,#outline-demo.is-ready .outline-preview-list{display:none}
+}
