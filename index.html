@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="論友は、研究のプロジェクト、文献メモ、タスクを一つの場所で整理するMacのための研究支援アプリです。">
 <title>論友 — Macのための研究支援アプリ</title>
-<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css?v=8">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header><div class="shell top"><a class="brand" href="index.html"><img src="assets/icon.png" alt="">論友</a><nav aria-label="主要ナビゲーション"><a href="index.html" aria-current="page">ホーム</a><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a></nav></div></header>
@@ -48,9 +48,16 @@
 <div class="demo-stage">
 <div class="demo-steps" role="group" aria-label="目次リンクの操作デモ" hidden><button type="button" data-demo-step="0" aria-pressed="true">1. 目次を表示</button><button type="button" data-demo-step="1" aria-pressed="false">2. 目次リンクを選択</button><button type="button" data-demo-step="2" aria-pressed="false">3. 見出しへ移動</button></div>
 <figure class="screen-frame detail-shot demo-window">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark-v8.webp" width="2048" height="1280"><img src="assets/notes-light-v8.png" alt="メモ編集画面。緑色の目次リンク「研究を進めるときは」から同じメモ内の見出しへ移動する例。" width="2880" height="1800" loading="eager" decoding="async"></picture>
-<div class="demo-mobile" aria-hidden="true"><div class="demo-mobile-bar"></div><div class="demo-mobile-title">はじめに</div><div class="demo-mobile-body"><div class="demo-mobile-content"><p>論友では、文献を読んだ記録、次にやるタスク、論文の進捗をプロジェクトごとにまとめられます。</p><h3>目次</h3><span class="demo-green">文献を読んだら</span><span class="demo-green demo-mobile-link">研究を進めるときは</span><h3>文献を読んだら</h3><span class="demo-blue">文献メモを作る</span><p>研究の目的・方法・結果と、自分の論文にどう使うか等を記録します。</p><h3 class="demo-destination">研究を進めるときは</h3><span class="demo-blue">タスクと進捗を管理する</span><p>文献メモに残した疑問を次のタスクにし、論文の工程を進めます。</p><span class="demo-blue">利用状況を振り返る</span><p>利用時間や完了したタスクを確認します。</p></div></div></div>
-<div class="demo-scroll-viewport" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark-v8.webp" width="2048" height="1280"><img src="assets/notes-light-v8.png" alt="" width="2880" height="1800" loading="eager"></picture></div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark-v8.webp" width="2048" height="1280"><img src="assets/notes-light-v8.png" alt="論友のメモ編集画面" width="2880" height="1800" loading="eager" decoding="async"></picture>
+<div class="demo-mobile" aria-hidden="true"><div class="demo-mobile-bar"></div><div class="demo-mobile-title">はじめに</div></div>
+<div class="outline-editor" aria-label="研究の進め方に関するサンプルメモ">
+<div class="outline-body"><div class="outline-content">
+<p>研究の各工程で確認したいことや、記録しておきたい事項をまとめたメモです。</p>
+<h3 class="outline-toc-title">目次</h3>
+<div class="outline-toc" aria-label="目次"><button class="outline-link" type="button" data-jump="theme">研究テーマを決める</button><button class="outline-link" type="button" data-jump="literature">先行研究を整理する</button><button class="outline-link" type="button" data-jump="method">研究方法を検討する</button><button class="outline-link" type="button" data-jump="analysis">データを分析する</button><button class="outline-link" type="button" data-jump="research">研究を進めるときは</button><button class="outline-link" type="button" data-jump="writing">論文をまとめる</button></div>
+<section class="outline-section"><h3 tabindex="-1" data-section="theme">研究テーマを決める</h3><p>研究の出発点は、日々の学習や実践の中で感じた疑問です。まず、何について、なぜ調べたいのかを自分の言葉で記録します。興味のある現象を具体的に書き出し、どのような知見が得られれば疑問に答えられるかを考えます。</p><p>次に、研究対象や対象とする場面、調査の期間を整理します。研究の範囲を限定することで、扱うべき文献や収集するデータが明確になります。関連する疑問が複数ある場合は、今回扱うものと今後検討したいものを分けて残しておきます。</p><p>研究の目的を一文でまとめ、目的に対応する研究課題を記述します。検討の過程で生じた新たな疑問についても、削除せずに別のメモとして保存します。</p></section><section class="outline-section"><h3 tabindex="-1" data-section="literature">先行研究を整理する</h3><p>研究テーマに関連する文献を読み、それぞれの研究の目的、対象、方法、主な結果を記録します。論文に書かれている事実と、それを読んで考えた自分の解釈を区別して整理することが大切です。</p><p>同じテーマを扱う文献であっても、研究の対象や測定方法によって結果が異なる場合があります。複数の研究を比較し、共通して示されていることと、まだ十分に検討されていないことを書き出します。必要に応じて文献メモ同士をメモリンクでつなぎ、参照ファイルを関連付けます。</p><p>先行研究を整理したら、自分の研究との関係を確認します。既存の知見に何を加えたいのか、どのような点で新しい研究が必要なのかを記録し、研究課題を見直します。</p></section><section class="outline-section"><h3 tabindex="-1" data-section="method">研究方法を検討する</h3><p>研究の目的と研究課題に対応する方法を考えます。参加者や対象資料、使用する課題、データの収集方法、分析方法を具体的に整理し、それぞれを選択した理由も残します。</p><p>予備的な調査を行う場合は、本調査の前に確認したい点を明らかにします。課題が想定どおりに機能するか、説明が十分に伝わるか、記録が適切に行われるかなどを確認します。</p><p>研究計画の変更が必要になった場合は、変更前の計画とその理由を記録します。調査の準備、倫理的な手続き、試行、データ収集などをタスクとして分け、実施時期を確認します。</p></section><section class="outline-section"><h3 tabindex="-1" data-section="analysis">データを分析する</h3><p>収集したデータの形式を統一し、欠損や入力誤りがないかを確認します。分析に用いる変数の定義と処理の手順を明確にしておくと、あとから分析内容を確認しやすくなります。</p><p>分析結果を表やグラフで整理し、研究課題との対応を検討します。数値だけではなく、どのような傾向が見られたのか、結果を解釈する上で注意すべき点は何かについても記録します。</p><p>追加の分析が必要な場合は、その目的と理由を明記します。最初の分析結果と追加分析の結果を比較し、結論が特定の分析方法に依存していないかを確認します。</p></section><section class="outline-section"><h3 tabindex="-1" data-section="research">研究を進めるときは</h3><p>研究の進行に合わせて、次に取り組むことをタスクとして整理します。文献を読んで生じた疑問や分析中に確認したい事項も、具体的な作業に分けて記録しておきます。</p><p>プロジェクトの進捗を確認し、現在取り組んでいる工程を更新します。予定していた作業が完了したら、完了済みのタスクを確認し、次の工程で必要となる資料や作業を準備します。</p><p>研究の途中で得られた気づきはメモに残し、関連する記録をメモリンクでつなぎます。長くなったメモには目次リンクを作成しておくと、必要な情報へすぐに戻ることができます。</p></section><section class="outline-section"><h3 tabindex="-1" data-section="writing">論文をまとめる</h3><p>研究の背景から目的、方法、結果、考察へと論理がつながっているかを確認します。各章で伝えたい内容を整理し、どの結果がどの研究課題に対応しているかを明確にします。</p><p>考察では、研究から明らかになったことを先行研究と関連付けて検討します。研究の限界と今後の課題も整理し、データから言えることと解釈を区別して記述します。</p><p>最後に、本文と図表、文献一覧の整合性を確認します。提出までに必要な修正をタスクに登録し、完了した作業を振り返ります。</p></section>
+</div></div><div class="outline-scroll-track" aria-hidden="true"><span class="outline-scroll-thumb"></span></div>
+</div>
 <button class="demo-hotspot" type="button" aria-label="目次リンク「研究を進めるときは」に移動" hidden><span class="demo-cursor" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M3 2 3 24 9 18 14 28 18 26 13 16 22 16Z" fill="#fff" stroke="#171719" stroke-width="1.6" stroke-linejoin="round"/></svg></span></button>
 </figure>
 <div class="demo-caption" hidden><p class="demo-status"></p></div>
@@ -64,5 +71,5 @@
 <section class="help"><div class="shell"><h2>論友について</h2><p>使い方や不具合に関するご案内はこちらから。</p><a class="text-link" href="support.html">サポート <span aria-hidden="true">›</span></a></div></section>
 </main>
 <footer><div class="shell footer-inner"><span>論友 / Rontomo</span><div><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></div></div></footer>
-<script src="note-demo.js?v=8" defer></script>
+<script src="note-demo.js?v=9" defer></script>
 </body></html>

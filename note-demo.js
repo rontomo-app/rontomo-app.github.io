@@ -7,8 +7,8 @@
   // Coordinates from the actual colored text and underline pixels of each capture.
   // [native width, native height, left, top, right, bottom]
   const geometry = {
-    light: {note:[2880,1800,48,915,287,958], outline:[2880,1800,48,729,357,771]},
-    dark: {note:[2048,1280,624,688,794,718], outline:[2048,1280,624,555,842,584]}
+    light: [2880,1800,48,915,287,958],
+    dark: [2048,1280,624,688,794,718]
   };
   const demos = [...document.querySelectorAll('.note-demo')];
 
@@ -22,11 +22,34 @@
     const screenshot = win.querySelector('picture img');
     const mobileLink = demo.querySelector('.demo-mobile-link');
     const mobileBody = demo.querySelector('.demo-mobile-body');
-    const destination = demo.querySelector('.demo-destination');
     const content = demo.querySelector('.demo-mobile-content');
     const next = demo.querySelector('.demo-next');
     const buttons = [...steps.querySelectorAll('button')];
     const outline = demo.dataset.kind === 'outline';
+    const outlineBody = outline ? demo.querySelector('.outline-body') : null;
+    const outlineContent = outline ? demo.querySelector('.outline-content') : null;
+    const outlineLinks = outline ? [...demo.querySelectorAll('.outline-link')] : [];
+    const defaultLink = outlineLinks.find(link => link.dataset.jump === 'research');
+    let activeLink = defaultLink;
+    function updateThumb() {
+      if (!outline) return;
+      const view = outlineBody.clientHeight;
+      const total = outlineBody.scrollHeight;
+      if (total <= 0) return;
+      const size = Math.max(6, Math.min(100, view/total*100));
+      const progress = Math.max(0, Math.min(1, outlineBody.scrollTop/Math.max(1,total-view)));
+      demo.style.setProperty('--thumb-size', `${size}%`);
+      demo.style.setProperty('--thumb-top', `${progress*(100-size)}%`);
+    }
+    function jumpTo(link, animate) {
+      if (!outline || !link) return;
+      const destination = outlineContent.querySelector(`[data-section="${link.dataset.jump}"]`);
+      if (!destination) return;
+      const pad = parseFloat(getComputedStyle(outlineContent).paddingTop) || 0;
+      const target = destination.getBoundingClientRect().top -
+        outlineBody.getBoundingClientRect().top + outlineBody.scrollTop - pad;
+      outlineBody.scrollTo({top:Math.max(0,target),behavior:animate && !reduced.matches?'smooth':'auto'});
+    }
     const labels = outline
       ? ['', '緑色の目次リンクを選択します。', '同じメモ内の見出しへ移動します。']
       : ['', '「文献メモを作る」のリンクを選択します。', 'リンク先の「文献メモを作る」が開きます。'];
@@ -39,7 +62,15 @@
       const w = win.getBoundingClientRect();
       if (!w.width || !w.height) return;
       let left, top, width, height;
-      if (mobile.matches) {
+      if (outline) {
+        // Both desktop and mobile use the exact same real document text.
+        const bottomSpace = Math.max(12, outlineBody.clientHeight-18);
+        outlineContent.style.setProperty('--outline-bottom-space', `${bottomSpace}px`);
+        const r = (activeLink || defaultLink).getBoundingClientRect();
+        left = r.left - w.left; top = r.top - w.top + outlineBody.scrollTop;
+        width = r.width; height = r.height;
+        updateThumb();
+      } else if (mobile.matches) {
         // Read the actual DOM text box (including fonts, line height and wraps).
         // Step 2 scrolls the mobile body; reverse that translation when measuring.
         const r = mobileLink.getBoundingClientRect();
@@ -47,16 +78,12 @@
         const shiftY = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
         left = r.left - w.left; top = r.top - w.top - shiftY;
         width = r.width; height = r.height;
-        if (outline) {
-          const d = destination.getBoundingClientRect(), body = mobileBody.getBoundingClientRect();
-          demo.style.setProperty('--outline-shift', `${-(d.top - body.top - shiftY - 8)}px`);
-        }
       } else {
         // Map the source-pixel box to the actual rendered image area, not the
         // containing figure. This is still correct with object-fit letterboxing.
         const useDark = screenshot.currentSrc.includes('notes-dark-v8') ||
           (!screenshot.currentSrc && dark.matches);
-        const [sw, sh, x1, y1, x2, y2] = geometry[useDark?'dark':'light'][outline?'outline':'note'];
+        const [sw, sh, x1, y1, x2, y2] = geometry[useDark?'dark':'light'];
         const r = screenshot.getBoundingClientRect();
         const scale = Math.min(r.width/sw, r.height/sh);
         left = r.left - w.left + (r.width - sw*scale)/2 + x1*scale;
@@ -70,7 +97,7 @@
       demo.style.setProperty('--link-h', `${height+2*pad}px`);
     }
 
-    function setStep(n) {
+    function setStep(n, animate = true) {
       const focused = document.activeElement === hotspot;
       current = n;
       demo.dataset.step = String(n);
@@ -79,6 +106,14 @@
       hotspot.hidden = n === 2;
       status.textContent = labels[n];
       win.querySelector('picture').setAttribute('aria-hidden', String(mobile.matches || n === 2));
+      if (outline) {
+        if (n === 2) jumpTo(activeLink, animate);
+        else {
+          activeLink = defaultLink;
+          outlineBody.scrollTo({top:0,behavior:'auto'});
+        }
+        updateThumb();
+      }
       if (n !== 2) measure();
       if (focused && n === 2) buttons[2].focus({preventScroll:true});
     }
@@ -97,12 +132,14 @@
       const n = progress >= .68 ? 2 : progress >= .30 ? 1 : 0;
       if (n !== lastScrollStep) {
         lastScrollStep = n;
+        if (outline) activeLink = defaultLink;
         setStep(n);
       }
     }
 
-    function manually(n) {
+    function manually(n, link = defaultLink) {
       manualScrollY = scrollY;
+      if (outline && n === 2) activeLink = link;
       setStep(n);
     }
 
@@ -112,7 +149,18 @@
     buttons.forEach(b => b.addEventListener('click', () => manually(Number(b.dataset.demoStep))));
     hotspot.addEventListener('click', () => manually(2));
     // Keep the body content fixed to its own coordinate system for mobile hotspots.
-    content.style.position = 'relative';
+    if (content) content.style.position = 'relative';
+    if (outline) {
+      // Actual TOC entries are also clickable; the auto demo selects the fifth.
+      hotspot.setAttribute('aria-hidden','true');
+      hotspot.tabIndex = -1;
+      outlineLinks.forEach(link => link.addEventListener('click', () => {
+        manually(2,link);
+        const heading = outlineContent.querySelector(`[data-section="${link.dataset.jump}"]`);
+        if (heading) heading.focus({preventScroll:true});
+      }));
+      outlineBody.addEventListener('scroll',updateThumb,{passive:true});
+    }
     setStep(0);
     measure();
     screenshot.addEventListener('load', measure);
@@ -121,8 +169,8 @@
       observer.observe(stage);
       observer.observe(win);
     }
-    if (document.fonts) document.fonts.ready.then(measure);
-    return {scroll, resize: () => { measure(); setStep(current); }};
+    if (document.fonts) document.fonts.ready.then(() => {measure(); if(outline && current===2) jumpTo(activeLink,false);});
+    return {scroll, resize: () => { measure(); setStep(current,false); }};
   });
   let pending = false;
   function schedule() {

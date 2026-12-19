@@ -156,3 +156,33 @@
 @media(prefers-reduced-motion:reduce){
  .note-demo[data-step="1"] .demo-cursor,.note-demo[data-step="2"] .demo-scroll-viewport img{animation:none!important}
 }
+
+/* v9: long, genuine DOM memo body inside the existing unmodified screenshot.
+   The native toolbar stays in place while the body scrolls independently. */
+.outline-editor{
+ position:absolute;inset:var(--body-top) 0 0 var(--body-left);z-index:2;
+ background:var(--demo-paper);color:var(--demo-ink);text-align:left;overflow:hidden;
+ font-size:1.2cqw;line-height:1.55;
+}
+.outline-body{position:absolute;inset:0;overflow:hidden;scroll-behavior:auto;overscroll-behavior:auto}
+.outline-content{position:relative;padding:.8cqw 1.95cqw var(--outline-bottom-space,1.2cqw) 1.65cqw}
+.outline-content p{margin:0 0 1.1cqw;overflow-wrap:anywhere}
+.outline-content h3{font-size:1.68cqw;line-height:1.35;margin:1.4cqw 0 .4cqw;font-weight:700;letter-spacing:0}
+.outline-toc{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 1.45cqw;gap:0}
+.outline-link{display:block;font:inherit;font-weight:700;color:#147b39;background:none;border:0;padding:0;text-decoration:underline;text-align:left;cursor:pointer;line-height:1.42}
+.outline-link:focus-visible{outline:1.5px solid var(--demo-link);outline-offset:2px;border-radius:2px}
+.outline-scroll-track{position:absolute;right:.32%;top:2px;bottom:2px;width:4px;pointer-events:none}
+.outline-scroll-thumb{position:absolute;left:0;right:0;top:var(--thumb-top,0%);height:var(--thumb-size,18%);min-height:12px;border-radius:8px;background:rgba(100,100,100,.27)}
+@media(prefers-color-scheme:dark){
+ .outline-content{padding-left:1.72cqw}
+ .outline-link{color:#72d58c}
+ .outline-scroll-thumb{background:rgba(220,220,220,.28)}
+}
+@media(max-width:620px){
+ .outline-editor{inset:71px 0 0;font-size:12px;line-height:1.55}
+ .outline-content{padding:8px 5% var(--outline-bottom-space,12px)}
+ .outline-content p{margin:0 0 9px}
+ .outline-content h3{font-size:15px;line-height:1.25;margin:9px 0 4px}
+ .outline-toc{margin:0 0 12px}
+ .outline-link{line-height:1.44}
+}
