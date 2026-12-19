@@ -33,12 +33,12 @@
 .note-demo{
   --demo-offset:78px;--demo-paper:#fff;--demo-title:#f2f2f2;--demo-ink:#19191b;
   --demo-link:#0079d8;--link-x:1.65%;--link-y:50.9%;--link-w:8.35%;--link-h:2.45%;
-  --base-extra:735px;--half-stage:0px;
+  --base-extra:1470px;--half-stage:0px;
 }
 .note-demo[data-kind=outline]{--demo-link:#147b39;--link-x:1.65%;--link-y:40.3%;--link-w:10.9%;--link-h:2.65%}
-/* Sticky travel = 1.5 * (old section height - current stage height).
-   The stage is measured on resize so the multiplier is independent of viewport size. */
-.note-demo.is-ready{position:relative;min-height:calc(150svh + var(--base-extra) - var(--half-stage))}
+/* v12: double the v11 sticky travel, accounting for the fixed stage height.
+   Both demos share this rule; the stage is measured on resize. */
+.note-demo.is-ready{position:relative;min-height:calc(300svh + var(--base-extra) - 4 * var(--half-stage))}
 .is-ready .demo-stage{position:sticky;top:var(--demo-offset);padding:6px 0 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .demo-window{container-type:inline-size}
 .is-ready .demo-window{max-width:min(860px,calc((100svh - 216px)*1.6));width:100%;aspect-ratio:8/5;background:var(--demo-paper);color:var(--demo-ink);isolation:isolate}
@@ -69,7 +69,7 @@
 .note-demo[data-step="2"] .demo-scroll-viewport img{transform:translateY(-41.55%);animation:outline-jump .54s cubic-bezier(.22,.74,.28,1) both}
 @keyframes outline-jump{from{transform:translateY(0)}to{transform:translateY(-41.55%)}}
 @media(max-width:620px){
- .note-demo{--demo-offset:70px;--base-extra:450px}
+ .note-demo{--demo-offset:70px;--base-extra:900px}
  .is-ready .demo-stage{gap:10px}
  .is-ready .demo-window{max-width:420px;aspect-ratio:auto;height:390px;max-height:calc(100svh - 200px);min-height:250px}
  .is-ready .demo-window picture,.demo-scroll-viewport{display:none}
